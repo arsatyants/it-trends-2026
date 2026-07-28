@@ -417,12 +417,262 @@ hls_model.build()          # Vivado synthesis
   </section>
 
   <section>
+    <h2>5. AI-Native разработка</h2>
+    <p>Инструменты, в которых AI — не плагин, а первичный способ работы с кодом. Автодополнение эволюционирует в мультифайловые рефакторинги, автономные агенты и vibe-coding.</p>
+
+    <span class="tag">Cursor</span>
+    <span class="tag">Claude Code</span>
+    <span class="tag">GitHub Copilot</span>
+    <span class="tag">Windsurf</span>
+    <span class="tag">Codex CLI</span>
+    <span class="tag yellow">vibe coding</span>
+    <span class="tag green">MCP</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>AI-native IDE</strong> — редактор, где AI участвует в write-run-debug цикле изначально, а не через боковую панель.</li>
+      <li><strong>Агентный режим</strong> — AI сам планирует, редактирует файлы, запускает тесты, коммитит.</li>
+      <li><strong>Codebase intelligence</strong> — модель понимает связи между файлами, а не только текущий буфер.</li>
+      <li><strong>MCP (Model Context Protocol)</strong> — стандарт подключения агентов к внешним инструментам, БД, API.</li>
+    </ul>
+
+    <h3>Сравнение инструментов</h3>
+    <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+      <tr style="border-bottom:1px solid var(--border);">
+        <th style="text-align:left; padding:8px;">Инструмент</th>
+        <th style="text-align:left; padding:8px;">Формат</th>
+        <th style="text-align:left; padding:8px;">Сильная сторона</th>
+      </tr>
+      <tr><td style="padding:8px;">Cursor</td><td style="padding:8px;">AI-native IDE (VS Code fork)</td><td style="padding:8px;">Composer/Agent, мультифайловые рефакторинги</td></tr>
+      <tr><td style="padding:8px;">Claude Code</td><td style="padding:8px;">CLI-агент</td><td style="padding:8px;">Большой контекст, архитектура, сложные задачи</td></tr>
+      <tr><td style="padding:8px;">GitHub Copilot</td><td style="padding:8px;">Расширение для IDE</td><td style="padding:8px;">Широкая интеграция, enterprise, низкий порог</td></tr>
+      <tr><td style="padding:8px;">Windsurf</td><td style="padding:8px;">AI-native IDE</td><td style="padding:8px;">Cascade Flow, continuous workspace awareness</td></tr>
+    </table>
+
+    <h3>Типичный workflow</h3>
+    <pre>
+1. Описать задачу естественным языком или ссылкой на issue
+2. Агент строит план (Plan Mode)
+3. AI редактирует несколько файлов
+4. Запускает линтеры и тесты
+5. Итерирует по ошибкам
+6. Предлагает diff для review
+    </pre>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://www.nucamp.co/blog/top-10-vibe-coding-tools-in-2026-cursor-copilot-claude-code-more">Top 10 Vibe Coding Tools in 2026</a> <span class="source">— Nucamp</span></li>
+      <li><a href="https://medium.com/@kanerika/github-copilot-vs-claude-code-vs-cursor-vs-windsurf-2026-c54f8a5cc051">GitHub Copilot vs Claude Code vs Cursor vs Windsurf (2026)</a> <span class="source">— Kanerika/Medium</span></li>
+      <li><a href="https://www.vibecodingacademy.ai/blog/best-ai-coding-assistant-2026">Best AI Coding Assistants 2026</a> <span class="source">— Vibe Coding Academy</span></li>
+      <li><a href="https://github.com/orgs/community/discussions/187143">Best AI Tools for Developers in 2026</a> <span class="source">— GitHub Community</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Доменные языковые модели (DSLM)</h2>
+    <p>Отказ от универсальных LLM в пользу узкоспециализированных моделей, обученных на отраслевых данных. Они точнее, дешевле, проще сертифицировать и соответствуют регуляторным требованиям.</p>
+
+    <span class="tag">Med-PaLM</span>
+    <span class="tag">FinGPT</span>
+    <span class="tag">LegalBench</span>
+    <span class="tag">HealthBench</span>
+    <span class="tag">ChemBench</span>
+    <span class="tag yellow">RAG</span>
+    <span class="tag green">Fine-tuning</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>Domain-specific training data</strong> — PubMed, SEC filings, case law, финансовые отчёты, спецификации.</li>
+      <li><strong>Compliance by design</strong> — HIPAA, GDPR, FINRA, Basel III, MiFID II встраиваются в модель и пайплайн.</li>
+      <li><strong>Vertical AI evaluations</strong> — HealthBench, LegalBench-RAG, FinBen, BigCodeBench заменяют общие лидерборды.</li>
+      <li><strong>SLM + RAG</strong> — маленькая модель с ретривалом часто превосходит большую general-purpose.</li>
+    </ul>
+
+    <h3>Отрасли и применение</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Healthcare</h4>
+        <p>Med-PaLM: 95% accuracy на медицинских вопросах. Клинические решения, prior authorization, снижение административных расходов.</p>
+      </div>
+      <div class="card">
+        <h4>Finance</h4>
+        <p>FinGPT, анализ SEC filings, algorithmic trading, fraud detection — снижение фрода на 30% по данным McKinsey.</p>
+      </div>
+      <div class="card">
+        <h4>Legal</h4>
+        <p>Поиск по case law, discovery, автоматический анализ контрактов.</p>
+      </div>
+    </div>
+
+    <h3>Рынок</h3>
+    <p>Vertical AI / DSLM рынок: <strong>$4.8 млрд в 2025</strong> → прогноз <strong>$28.6 млрд к 2034</strong>. Spend на специализированные GenAI-модели в 2025 — $1.1 млрд.</p>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://cogentinfo.com/resources/domain-specific-language-models-dslms-the-end-of-the-general-purpose-llm-hype-in-2026">Domain-Specific Language Models (DSLMs)</a> <span class="source">— Cogent Info</span></li>
+      <li><a href="https://kili-technology.com/blog/domain-specific-llm-benchmarks-guide">Domain-Specific LLM Benchmarks Guide</a> <span class="source">— Kili Technology</span></li>
+      <li><a href="https://marketintelo.com/report/vertical-ai-domain-specific-llm-market/">Vertical AI Domain-Specific LLM Market Research Report 2034</a> <span class="source">— Market Intelo</span></li>
+      <li><a href="https://unanimoustech.com/domain-specific-language-models-guide-2026/">Domain-Specific Language Models: Why Generalist AI is No Longer Enough</a> <span class="source">— Unanimous Technologies</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. AI-инфраструктура и data sovereignty</h2>
+    <p>Собственные GPU-кластеры, региональные облака и on-prem AI из-за регуляций, стоимости публичных API и требований к конфиденциальности. Geopatriation — возврат данных и workloads в юрисдикцию пользователя.</p>
+
+    <span class="tag">Geopatriation</span>
+    <span class="tag">Sovereign cloud</span>
+    <span class="tag">Private AI</span>
+    <span class="tag">On-prem LLM</span>
+    <span class="tag yellow">Data residency</span>
+    <span class="tag green">NVIDIA H200</span>
+    <span class="tag green">GB200</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>Geopatriation</strong> — размещение данных, моделей и inference внутри конкретной страны/региона.</li>
+      <li><strong>Sovereign cloud</strong> — облако, где все данные обрабатываются в рамках юрисдикции и compliance.</li>
+      <li><strong>Private AI / air-gapped AI</strong> — полностью изолированные кластеры для критичных данных.</li>
+      <li><strong>Hybrid AI</strong> — чувствительные workload on-prem, публичные задачи в облаке.</li>
+    </ul>
+
+    <h3>Железо 2026</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>NVIDIA H200</h4>
+        <p>141 GB HBM3e, 4.8 TB/s. До 1.6–1.9× быстрее inference Llama2/GPT-3 по сравнению с H100.</p>
+      </div>
+      <div class="card">
+        <h4>GB200 NVL72</h4>
+        <p>Grace CPU + Blackwell GPU, liquid cooling. До 30× inference и 4× training vs H100.</p>
+      </div>
+      <div class="card">
+        <h4>OCI Supercluster</h4>
+        <p>До 131,072 GPU B200 или 100,000+ GB200. Крупнейший AI-суперкомпьютер в облаке.</p>
+      </div>
+    </div>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://www.truefoundry.com/blog/geopatriation">Geopatriation Explained: AI Data Sovereignty Guide</a> <span class="source">— TrueFoundry</span></li>
+      <li><a href="https://www.splunk.com/en_us/blog/learn/geopatriation.html">Geopatriation Explained</a> <span class="source">— Splunk</span></li>
+      <li><a href="https://www.nutanix.com/theforecastbynutanix/business/it-teams-design-for-geopatriation-and-data-sovereignty">IT Teams Design for Geopatriation and Data Sovereignty</a> <span class="source">— Nutanix</span></li>
+      <li><a href="https://blogs.oracle.com/cloud-infrastructure/worlds-largest-ai-supercomputer-in-the-cloud">World's Largest AI Supercomputer in the Cloud</a> <span class="source">— Oracle Cloud</span></li>
+      <li><a href="https://www.nvidia.com/en-us/data-center/h200/">NVIDIA H200 GPU</a> <span class="source">— NVIDIA</span></li>
+      <li><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">NVIDIA GB200 NVL72</a> <span class="source">— NVIDIA</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Confidential Computing</h2>
+    <p>Защита данных не только при хранении и передаче, но и во время обработки — через hardware TEE (Trusted Execution Environment). Критично для AI в облаке: обучение и inference на конфиденциальных данных.</p>
+
+    <span class="tag">Intel TDX</span>
+    <span class="tag">AMD SEV-SNP</span>
+    <span class="tag">Intel SGX</span>
+    <span class="tag">ARM TrustZone</span>
+    <span class="tag">ARM CCA</span>
+    <span class="tag yellow">TEE</span>
+    <span class="tag green">Attestation</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>TEE</strong> — изолированная среда выполнения, где данные зашифрованы в памяти и недоступны хосту/гипервизору.</li>
+      <li><strong>Intel SGX</strong> — enclave уровня процесса, маленький trust boundary, удобен для приложений.</li>
+      <li><strong>AMD SEV-SNP</strong> — шифрование всей VM + integrity protection, защита от remapping/replay.</li>
+      <li><strong>Intel TDX</strong> — confidential VM на базе SEAM-режима, альтернатива SEV-SNP.</li>
+      <li><strong>ARM TrustZone / CCA</strong> — Secure World / Realms для mobile, embedded и cloud на ARMv9.</li>
+      <li><strong>Remote attestation</strong> — доказательство того, что код запущен в доверенном TEE.</li>
+    </ul>
+
+    <h3>Сравнение платформ</h3>
+    <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+      <tr style="border-bottom:1px solid var(--border);">
+        <th style="text-align:left; padding:8px;">Технология</th>
+        <th style="text-align:left; padding:8px;">Уровень</th>
+        <th style="text-align:left; padding:8px;">Где применяется</th>
+      </tr>
+      <tr><td style="padding:8px;">Intel SGX</td><td style="padding:8px;">Процесс/enclave</td><td style="padding:8px;">Blockchain, конфиденциальные приложения</td></tr>
+      <tr><td style="padding:8px;">AMD SEV-SNP</td><td style="padding:8px;">Вся VM</td><td style="padding:8px;">Confidential cloud VMs</td></tr>
+      <tr><td style="padding:8px;">Intel TDX</td><td style="padding:8px;">Вся VM</td><td style="padding:8px;">Azure, GCP confidential VMs</td></tr>
+      <tr><td style="padding:8px;">ARM TrustZone</td><td style="padding:8px;">SoC (Secure World)</td><td style="padding:8px;">Mobile, embedded, secure boot</td></tr>
+      <tr><td style="padding:8px;">ARM CCA</td><td style="padding:8px;">Realms</td><td style="padding:8px;">Cloud на ARMv9</td></tr>
+    </table>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://eco.com/support/en/articles/14796363-intel-sgx-vs-amd-sev-vs-arm-trustzone">Intel SGX vs AMD SEV vs ARM TrustZone</a> <span class="source">— Eco</span></li>
+      <li><a href="https://www.redhat.com/en/blog/confidential-computing-platform-specific-details">Confidential computing platform-specific details</a> <span class="source">— Red Hat</span></li>
+      <li><a href="https://www.amd.com/en/developer/sev.html">AMD Secure Encrypted Virtualization (SEV)</a> <span class="source">— AMD</span></li>
+      <li><a href="https://dl.acm.org/doi/10.1145/3700418">An Empirical Analysis of AMD SEV-SNP and Intel TDX</a> <span class="source">— ACM 2025</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>9. Квантовая безопасность</h2>
+    <p>Подготовка криптографической инфраструктуры к появлению квантовых компьютеров. Post-Quantum Cryptography (PQC) заменяет уязвимые алгоритмы на математически устойчивые схемы; QKD обеспечивает физическую безопасность ключевого обмена.</p>
+
+    <span class="tag">PQC</span>
+    <span class="tag">QKD</span>
+    <span class="tag">ML-KEM</span>
+    <span class="tag">ML-DSA</span>
+    <span class="tag">SLH-DSA</span>
+    <span class="tag yellow">NIST</span>
+    <span class="tag red">harvest now, decrypt later</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>PQC</strong> — алгоритмы на классических CPU, устойчивые к атакам квантовых компьютеров (lattice-based, hash-based).</li>
+      <li><strong>QKD</strong> — физический обмен ключами через квантовые состояния; при попытке перехвата состояние разрушается.</li>
+      <li><strong>Hybrid TLS</strong> — комбинация классической и post-quantum криптографии для плавной миграции.</li>
+      <li><strong>Harvest now, decrypt later</strong> — уже сейчас злоумышленники собирают зашифрованный трафик для будущей расшифровки.</li>
+    </ul>
+
+    <h3>Стандарты NIST</h3>
+    <p>В августе 2024 NIST финализировал три стандарта:</p>
+    <ul>
+      <li><strong>FIPS 203</strong> — ML-KEM (key encapsulation)</li>
+      <li><strong>FIPS 204</strong> — ML-DSA (digital signatures)</li>
+      <li><strong>FIPS 205</strong> — SLH-DSA (hash-based signatures)</li>
+    </ul>
+
+    <h3>Практика</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Критичные данные</h4>
+        <p>Медицинские карты, государственные секреты, долгосрочные финансовые данные — мигрируют первыми.</p>
+      </div>
+      <div class="card">
+        <h4>Гибридный подход</h4>
+        <p>PQC для массового развёртывания + QKD для point-to-point линков между дата-центрами.</p>
+      </div>
+      <div class="card">
+        <h4>Crypto inventory</h4>
+        <p>Инвентаризация всех TLS, VPN, подписей, шифрования — замена RSA/ECC на PQC.</p>
+      </div>
+    </div>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-Quantum Cryptography | CSRC</a> <span class="source">— NIST</span></li>
+      <li><a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards">Product Categories for Technologies That Use Post-Quantum Cryptography Standards</a> <span class="source">— CISA</span></li>
+      <li><a href="https://thequantuminsider.com/2026/03/25/25-companies-building-the-quantum-cryptography-communications-markets/">Top Quantum Cryptographic Companies in 2026</a> <span class="source">— The Quantum Insider</span></li>
+      <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S1389128626003439">Quantum-secure networks: A hybrid framework integrating PQC and QKD</a> <span class="source">— ScienceDirect 2026</span></li>
+    </ul>
+  </section>
+
+  <section>
     <h2>Сводка: на что обратить внимание</h2>
     <ul>
       <li><strong>Edge AI</strong> — учить TinyML и разворачивать INT8-модели на MCU/FPGA рядом с сенсорами.</li>
       <li><strong>Агенты</strong> — автоматизировать рутину в RTL-разработке: тестбенчи, constraints, CI-скрипты.</li>
       <li><strong>FPGA-ускорители</strong> — освоить Vitis AI / hls4ml / FINN под задачи inference с жёстким latency.</li>
-      <li><strong>Безопасность</strong> — встраивать secure boot и lockdown debug с самого начала проектирования.</li>
+      <li><strong>Безопасность embedded</strong> — встраивать secure boot и lockdown debug с самого начала проектирования.</li>
+      <li><strong>AI-native разработка</strong> — Cursor/Claude Code/Windsurf/Copilot как основной инструмент, не плагин.</li>
+      <li><strong>Доменные LLM</strong> — fine-tuning + RAG для точности, compliance и экономии.</li>
+      <li><strong>AI-инфраструктура</strong> — on-prem, sovereign cloud, geopatriation для чувствительных данных.</li>
+      <li><strong>Confidential Computing</strong> — TEE для AI-workload в не доверенных облаках.</li>
+      <li><strong>Квантовая безопасность</strong> — начать инвентаризацию и миграцию на PQC.</li>
     </ul>
   </section>
 

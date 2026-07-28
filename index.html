@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT-тренды 2026–2027: FPGA, Edge AI и Embedded</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --heading: #f0f6fc;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --danger: #f85149;
+      --warning: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    header h1 {
+      color: var(--heading);
+      font-size: 2.6rem;
+      margin: 0 0 12px;
+    }
+    header p {
+      color: var(--accent);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--heading);
+      margin-top: 0;
+      font-size: 1.6rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    h3 { color: var(--accent); margin-top: 28px; }
+    h4 { color: var(--heading); margin-top: 20px; margin-bottom: 8px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.12);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .tag.green { background: rgba(63, 185, 80, 0.12); color: var(--accent2); }
+    .tag.red { background: rgba(248, 81, 73, 0.12); color: var(--danger); }
+    .tag.yellow { background: rgba(210, 153, 34, 0.12); color: var(--warning); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card h4 { margin-top: 0; color: var(--accent2); }
+    pre {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #e6edf3;
+    }
+    code {
+      background: rgba(110, 118, 129, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .source {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: #8b949e;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>IT-тренды 2026–2027</h1>
+  <p>Edge AI, агентная разработка железа, FPGA-ускорители ML и безопасность embedded-систем — с теорией, примерами и источниками.</p>
+</header>
+
+<div class="container">
+
+  <section>
+    <h2>1. Edge AI + Embedded ML</h2>
+    <p>Запуск нейросетей непосредственно на микроконтроллерах, SoC и FPGA рядом с сенсорами. Цель — минимальная задержка, автономность, приватность данных и экономия энергии.</p>
+
+    <span class="tag">TinyML</span>
+    <span class="tag">TensorFlow Lite Micro</span>
+    <span class="tag">CMSIS-NN</span>
+    <span class="tag">Edge Impulse</span>
+    <span class="tag green">STM32</span>
+    <span class="tag green">ESP32</span>
+    <span class="tag">NVIDIA Jetson</span>
+    <span class="tag">FPGA</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>TinyML</strong> — ML на устройствах с килобайтами RAM/flash, часто в диапазоне мВт–мкВт.</li>
+      <li><strong>Quantization</strong> — перевод весов из FP32 в INT8/INT4, что уменьшает модель в 4× и более.</li>
+      <li><strong>Pruning & distillation</strong> — удаление незначимых весов и перенос знаний в маленькую сеть.</li>
+      <li><strong>Edge AI</strong> — более широкий термин: от MCU до edge-серверов и FPGA.</li>
+    </ul>
+
+    <h3>Примеры и кейсы</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Wake word на ESP32</h4>
+        <p>1D-CNN на 20–30 KB весов, INT8, 1 сек аудио → MFCC → inference прямо на ESP32.</p>
+      </div>
+      <div class="card">
+        <h4>Аномалии мотора</h4>
+        <p>Nordic Thingy:53 + Edge Impulse: классификация вибраций и детекция аномалий в реальном времени. Промышленное применение — predictive maintenance.</p>
+      </div>
+      <div class="card">
+        <h4>Тепловизор для аномалий</h4>
+        <p>Edge AI с тепловой камерой: обнаружение неисправностей на производстве без облака.</p>
+      </div>
+    </div>
+
+    <h3>Стек инструментов</h3>
+    <pre>
+TensorFlow Lite Micro  →  static arena, no malloc, INT8 kernels
+CMSIS-NN               →  оптимизированные ядра ARM Cortex-M
+microTVM               →  авто-тюнинг под RISC-V / ARM / x86
+Edge Impulse SDK       →  end-to-end пайплайн данных → деплой
+emlearn                →  деревья/линейные модели в чистом C
+    </pre>
+
+    <h3>Минимальный пример (TFLM, C++)</h3>
+    <pre>
+#include "tensorflow/lite/micro/all_ops_resolver.h"
+#include "tensorflow/lite/micro/micro_interpreter.h"
+#include "model_data.h"   // .tflite как C-массив
+
+constexpr int kArenaSize = 60 * 1024;
+static uint8_t tensor_arena[kArenaSize];
+
+tflite::AllOpsResolver resolver;
+const tflite::Model* model = tflite::GetModel(g_model);
+tflite::MicroInterpreter interpreter(model, resolver, tensor_arena, kArenaSize);
+interpreter.AllocateTensors();
+
+TfLiteTensor* input = interpreter.input(0);
+// заполнить input->data.int8 из сенсора
+interpreter.Invoke();
+TfLiteTensor* out = interpreter.output(0);
+// out->data.int8[0] — результат
+    </pre>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://arxiv.org/html/2506.18927v1">From Tiny Machine Learning to Tiny Deep Learning: A Survey</a> <span class="source">— arXiv 2025</span></li>
+      <li><a href="https://promwad.com/news/embedded-ml-trends-2026">Embedded ML Trends 2026</a> <span class="source">— Promwad</span></li>
+      <li><a href="https://medium.com/@Nexumo_/tinyml-at-the-edge-5-frameworks-powering-iot-5c19a78e5211">TinyML at the Edge: 5 Frameworks Powering IoT</a> <span class="source">— Medium/Nexumo</span></li>
+      <li><a href="https://www.edgeimpulse.com/blog/detecting-anomalies-in-industrial-motors-using-edge-impulse-and-nordic-thingy-53/">Detecting Anomalies in Industrial Motors</a> <span class="source">— Edge Impulse</span></li>
+      <li><a href="https://www.researchgate.net/publication/390845745_IoT_device_for_detecting_abnormal_vibrations_in_motors_using_TinyML">IoT device for detecting abnormal vibrations in motors using TinyML</a> <span class="source">— Discover IoT, 2025</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Агентные системы для инжиниринга</h2>
+    <p>Автономные и мультиагентные AI-системы, которые пишут RTL, генерируют тестбенчи, исправляют синтаксические ошибки и помогают в CI/CD для FPGA/ASIC.</p>
+
+    <span class="tag">LLM4EDA</span>
+    <span class="tag">VerilogEval</span>
+    <span class="tag">RTLLM</span>
+    <span class="tag">MAGE</span>
+    <span class="tag">VerilogCoder</span>
+    <span class="tag yellow">LangGraph</span>
+    <span class="tag yellow">ReAct</span>
+    <span class="tag red">RAG</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>LLM4EDA</strong> — применение больших языковых моделей в электронном автоматизированном проектировании.</li>
+      <li><strong>Agentic workflow</strong> — цикл: планирование → генерация → симуляция → анализ ошибок → рефакторинг.</li>
+      <li><strong>Multi-agent системы</strong> — несколько специализированных агентов: планировщик, RTL-инженер, верификатор, debugger, judge.</li>
+      <li><strong>Reflection loop</strong> — повторная генерация с учётом ошибок компилятора/симулятора повышает pass rate с ~60% до 85–95%.</li>
+    </ul>
+
+    <h3>Известные системы</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>MAGE</h4>
+        <p>Мультиагентный open-source движок для генерации Verilog RTL. Достигает ~95.7% functional correctness на VerilogEval-Human.</p>
+      </div>
+      <div class="card">
+        <h4>VerilogCoder</h4>
+        <p>Агенты: планировщик, verifier, RTL engineer, verification assistant. 94% pass rate на VerilogEval за счёт AST-waveform tracing.</p>
+      </div>
+      <div class="card">
+        <h4>RTLFixer / VeriAssist</h4>
+        <p>ReAct + RAG для исправления синтаксиса. Повышает pass@1 на 7–10% без дообучения модели.</p>
+      </div>
+    </div>
+
+    <h3>Пример пайплайна агента</h3>
+    <pre>
+1. Спецификация на естественном языке
+2. Планировщик разбивает задачу на подмодули
+3. RTL-агент генерирует Verilog/VHDL
+4. Симулятор (Icarus/Vivado) запускает тестбенч
+5. Анализатор ошибок читает лог и waveforms
+6. Если ошибка → debugger планирует исправление
+7. Повтор до pass / max iterations
+    </pre>
+
+    <h3>Где применять прямо сейчас</h3>
+    <ul>
+      <li>Генерация тестбенчей и UVM-компонент по спецификации.</li>
+      <li>Автоматический рефакторинг legacy RTL.</li>
+      <li>Генерация constraint-файлов (XDC), Tcl-скриптов Vivado, Makefile/CI.</li>
+      <li>Поиск багов по compiler log и waveform.</li>
+    </ul>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://arxiv.org/html/2412.07822v1">MAGE: A Multi-Agent Engine for Automated RTL Code Generation</a> <span class="source">— arXiv 2024</span></li>
+      <li><a href="https://github.com/Thinklab-SJTU/Awesome-LLM4EDA">Awesome-LLM4EDA</a> <span class="source">— GitHub</span></li>
+      <li><a href="https://www.preprints.org/manuscript/202509.1681">Survey and Benchmarking of LLMs for RTL Code Generation</a> <span class="source">— Preprints 2025</span></li>
+      <li><a href="https://dl.acm.org/doi/10.1145/3718088">Revisiting VerilogEval</a> <span class="source">— ACM 2025</span></li>
+      <li><a href="https://www.linkedin.com/pulse/accelerating-rtl-design-agentic-ai-multi-agent-llm-driven-y80uc">Accelerating RTL Design with Agentic AI</a> <span class="source">— LinkedIn</span></li>
+      <li><a href="https://www.semiconductor-digest.com/accelerating-rtl-design-through-multi-agent-ai-collaboration/amp/">Accelerating RTL Design Through Multi-Agent AI Collaboration</a> <span class="source">— Semiconductor Digest</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Кастомные AI-ускорители на FPGA</h2>
+    <p>FPGA позволяет создать специализированный inference-движок: выбрать точность (INT8, binary, ternary), распараллелить слои, достичь микросекундной задержки и ваттного энергопотребления.</p>
+
+    <span class="tag">Vitis AI</span>
+    <span class="tag">FINN</span>
+    <span class="tag">hls4ml</span>
+    <span class="tag">BNN-PYNQ</span>
+    <span class="tag">DPU</span>
+    <span class="tag">systolic array</span>
+    <span class="tag green">HLS</span>
+    <span class="tag yellow">Zynq</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>DPU (Deep Learning Processing Unit)</strong> — готовое IP от AMD/Xilinx для Zynq/Versal/Alveo. Поддерживает CNN и масштабируется количеством ядер.</li>
+      <li><strong>FINN</strong> — фреймворк Xilinx Research для квантованных (binary/ternary) нейросетей. Ориентирован на крайне низкую задержку.</li>
+      <li><strong>hls4ml</strong> — переводит Keras/PyTorch/ONNX в HLS C++ для FPGA. Настраивается под latency/throughput.</li>
+      <li><strong>Систолический массив</strong> — регулярная структура PE (processing elements), эффективная для матричных умножений в CNN/Transformer.</li>
+    </ul>
+
+    <h3>Сравнение подходов</h3>
+    <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+      <tr style="border-bottom:1px solid var(--border);">
+        <th style="text-align:left; padding:8px;">Фреймворк</th>
+        <th style="text-align:left; padding:8px;">Уровень</th>
+        <th style="text-align:left; padding:8px;">Лучше всего для</th>
+      </tr>
+      <tr><td style="padding:8px;">Vitis AI / DPU</td><td style="padding:8px;">Готовое IP + toolchain</td><td style="padding:8px;">Стандартные CNN на Zynq/Alveo</td></tr>
+      <tr><td style="padding:8px;">FINN</td><td style="padding:8px;">RTL/пайплайн QNN</td><td style="padding:8px;">Бинарные/тернарные сети, низкая latency</td></tr>
+      <tr><td style="padding:8px;">hls4ml</td><td style="padding:8px;">HLS из модели</td><td style="padding:8px;">Кастомная топология, trigger/физика</td></tr>
+      <tr><td style="padding:8px;">Ручной RTL</td><td style="padding:8px;">Verilog/VHDL</td><td style="padding:8px;">Максимальный контроль площади/частоты</td></tr>
+    </table>
+
+    <h3>Минимальный пример hls4ml</h3>
+    <pre>
+import hls4ml
+
+config = hls4ml.utils.fetch_example_model('KERAS_3layer.json')
+hls_model = hls4ml.converters.keras_v2_to_hls(config)
+
+# Настройки под latency/throughput
+hls_model.compile()        # C-simulation
+hls_model.build()          # Vivado synthesis
+    </pre>
+
+    <h3>Где FPGA ускоритель выигрывает</h3>
+    <ul>
+      <li>Жёсткие требования к latency (&lt; 1 мс).</li>
+      <li>Низкое энергопотребление при inference.</li>
+      <li>Кастомные форматы весов (INT4, binary, sparse).</li>
+      <li>Потоковая обработка данных с сенсоров.</li>
+    </ul>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://xilinx.github.io/Vitis-AI/3.0/html/docs/workflow-system-integration.html">Vitis AI 3.0 — DPU IP Details</a> <span class="source">— AMD/Xilinx</span></li>
+      <li><a href="https://github.com/xilinx/vitis-ai-tutorials">Vitis-AI-Tutorials</a> <span class="source">— GitHub</span></li>
+      <li><a href="https://github.com/fastmachinelearning/hls4ml">hls4ml</a> <span class="source">— GitHub / fastmachinelearning</span></li>
+      <li><a href="https://arxiv.org/html/2512.01463v1">hls4ml: A Flexible Platform for DL Acceleration on Reconfigurable Hardware</a> <span class="source">— arXiv 2025</span></li>
+      <li><a href="https://github.com/xilinx/bnn-pynq">BNN-PYNQ</a> <span class="source">— Xilinx Research</span></li>
+      <li><a href="https://xilinx.github.io/finn/">FINN Documentation</a> <span class="source">— Xilinx</span></li>
+      <li><a href="https://labs.engineering.asu.edu/advent/wp-content/uploads/sites/123/2025/04/ARC_2025.pdf">Out-of-the-Box Performance of FPGAs for ML Workloads Using Vitis AI</a> <span class="source">— ASU ARC 2025</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Кибербезопасность embedded-систем</h2>
+    <p>Secure boot, подпись прошивок, защита debug-интерфейсов, hardware Root of Trust — основа надёжных устройств, особенно в IoT, дронах и промышленности.</p>
+
+    <span class="tag">Secure Boot</span>
+    <span class="tag">Root of Trust</span>
+    <span class="tag">TrustZone</span>
+    <span class="tag">AES-GCM</span>
+    <span class="tag">RSA-4096</span>
+    <span class="tag red">JTAG disable</span>
+    <span class="tag yellow">UART lock</span>
+    <span class="tag">OP-TEE</span>
+
+    <h3>Ключевая теория</h3>
+    <ul>
+      <li><strong>Hardware Root of Trust (RoT)</strong> — неизменяемый код/ключи в ROM или eFUSE. Всё остальное проверяется отсюда.</li>
+      <li><strong>Secure Boot</strong> — цепочка проверки подписей: BootROM → FSBL → PMU firmware → bitstream → Trusted Firmware-A → U-Boot/Linux.</li>
+      <li><strong>Authentication</strong> — RSA-4096 + SHA-3/384 (Zynq UltraScale+). <strong>Encryption</strong> — AES-256-GCM.</li>
+      <li><strong>Trusted Execution Environment (TEE)</strong> — ARM TrustZone + OP-TEE изолируют критичные операции.</li>
+      <li><strong>JTAG/UART lockdown</strong> — debug-интерфейсы — главная точка входа; их отключают в production.</li>
+    </ul>
+
+    <h3>Угрозы и контрмеры</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Unsigned firmware</h4>
+        <p>Подпись каждой партиции, проверка в BootROM/FSBL. Ключи в eFUSE, revoke по необходимости.</p>
+      </div>
+      <div class="card">
+        <h4>Атака через JTAG</h4>
+        <p>Запаивание фьюзов JTAG, OTP-блокировка, аутентификация для доступа.</p>
+      </div>
+      <div class="card">
+        <h4>UART shell</h4>
+        <p>Отключение диагностического UART в релизе, аутентификация в debug-режиме.</p>
+      </div>
+    </div>
+
+    <h3>Пайплайн secure boot на Zynq UltraScale+</h3>
+    <pre>
+1. BootROM (в ROM) читает FSBL из flash
+2. Проверяет RSA-сигнатуру FSBL через hash PPK в eFUSE
+3. FSBL проверяет PMUFW, bitstream, TF-A, U-Boot
+4. Каждая партиция: SHA-3/384 + RSA-4096
+5. При необходимости — AES-GCM расшифровка
+6. Отозванные ключи через eFUSE revocation
+    </pre>
+
+    <h3>Пример BIF для аутентификации</h3>
+    <pre>
+{
+  [bootloader, destination_cpu=a53-0, authentication=rsa] fsbl.elf
+  [destination_cpu=a53-0, authentication=rsa] pmufw.elf
+  [authentication=rsa] system.bit
+  [destination_cpu=a53-0, exception_level=el-3, trustzone, authentication=rsa] bl31.elf
+  [destination_cpu=a53-0, exception_level=el-2, authentication=rsa] u-boot.elf
+}
+    </pre>
+
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://xilinx.github.io/Embedded-Design-Tutorials/docs/2023.1/build/html/docs/Introduction/ZynqMPSoC-EDT/9-secure-boot.html">Use Secure Boot Features to Protect Your Design</a> <span class="source">— Xilinx Embedded Design Tutorials</span></li>
+      <li><a href="https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841708/Zynq+Ultrascale+MPSoC+Security+Features">Zynq UltraScale+ MPSoC Security Features</a> <span class="source">— AMD Wiki</span></li>
+      <li><a href="https://www.xilinx.com/support/documents/sw_manuals/xilinx2022_2/ug1283-bootgen-user-guide.pdf">Bootgen User Guide (UG1283)</a> <span class="source">— Xilinx</span></li>
+      <li><a href="https://promwad.com/news/secure-hardware-boot-process-embedded">Designing the Secure Boot Process</a> <span class="source">— Promwad</span></li>
+      <li><a href="https://www.ampheo.com/blog/how-to-achieve-secure-boot-in-embedded-systems">How to achieve secure boot in embedded systems</a> <span class="source">— Ampheo</span></li>
+      <li><a href="https://www.siliconlogix.it/en/article/hardware-security-for-embedded-devices-tpm-trustzone-and-secure-enclaves">Hardware security for embedded devices: TPM, TrustZone</a> <span class="source">— Silicon Logix</span></li>
+      <li><a href="https://www.foundries.io/insights/blog/iot-security-fundamentals/">IoT Security for Embedded Devices</a> <span class="source">— Foundries.io</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Сводка: на что обратить внимание</h2>
+    <ul>
+      <li><strong>Edge AI</strong> — учить TinyML и разворачивать INT8-модели на MCU/FPGA рядом с сенсорами.</li>
+      <li><strong>Агенты</strong> — автоматизировать рутину в RTL-разработке: тестбенчи, constraints, CI-скрипты.</li>
+      <li><strong>FPGA-ускорители</strong> — освоить Vitis AI / hls4ml / FINN под задачи inference с жёстким latency.</li>
+      <li><strong>Безопасность</strong> — встраивать secure boot и lockdown debug с самого начала проектирования.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  Собрал Nitro · Источники приведены под каждым разделом · 2026
+</footer>
+
+</body>
+</html>
